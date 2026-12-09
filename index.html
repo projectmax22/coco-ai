@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0e1118" />
+    <title>Coco AI</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="app">
+        <header class="topo">
+            <h1>Coco</h1>
+            <div class="topo-acoes">
+                <button type="button" id="btn-chave" class="btn-chave" title="Configurar chave da API">
+                    Add Chave
+                </button>
+                <span class="status">Online</span>
+            </div>
+        </header>
+
+        <section id="painel-chave" class="painel-chave escondido">
+            <p class="painel-chave-texto">
+                A tua chave fica guardada apenas neste dispositivo (localStorage), nunca no código do site.
+            </p>
+            <div class="painel-chave-form">
+                <input type="password" id="input-api-key" placeholder="Senha..." autocomplete="off" />
+                <button type="button" id="btn-salvar-chave">Guardar</button>
+                <button type="button" id="btn-remover-chave" class="btn-secundario">Apagar</button>
+            </div>
+        </section>
+
+        <main id="chat-box" class="chat-box">
+            <div class="mensagem ia">
+                Olá! Tudo bem? Coloque sua API Key para começarmos!
+            </div>
+        </main>
+
+        <form id="chat-form" class="input-area">
+            <input type="text" id="user-input" placeholder="Escreve uma mensagem..." autocomplete="off" required />
+            <button type="submit">Enviar</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("./sw.js");
+        }
+    </script>
+</body>
+
+</html>
